@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top right, #ffd6e0, #fff3f7);
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+h1 {
+  font-size: 2.5em;
+  color: #ff4d88;
+}
+
+p {
+  font-size: 1.2em;
+  color: #555;
+}
+
+.cake {
+  font-size: 80px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0);}
+  50% { transform: translateY(-15px);}
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d88;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #ff1a66;
+}
+
+/* confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100vh);}
+  100% { transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday Sayang 💖</h1>
+  <div class="cake">🎂</div>
+  <p>
+    Semoga hari kamu penuh kebahagiaan ✨<br>
+    Tetap jadi orang paling yang paling enak aku senderin di hidup aku 💕<br>
+    Aku selalu ada buat kamu 💖
+  </p>
+
+  <button onclick="playMusic()">Klik Aku 🎶</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+// confetti generator
+for (let i = 0; i < 40; i++) {
+  let confetti = document.createElement("div");
+  confetti.classList.add("confetti");
+  confetti.style.left = Math.random() * 100 + "vw";
+  confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
